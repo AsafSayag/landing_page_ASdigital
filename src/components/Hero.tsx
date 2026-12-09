@@ -1,20 +1,16 @@
 import { HERO, type HeroVariant } from "@/lib/content";
+import HeroLandscape from "./HeroLandscape";
 import LiveHeadline from "./LiveHeadline";
 import { ArrowIcon } from "./icons";
 
 /* ההירו. הכותרת נמצאת ב-DOM מהפריים הראשון ועולה באנימציית CSS טהורה —
-   בלי להמתין ל-JS, כדי לא לפגוע ב-LCP. כל שכבות האור הן רקע בלבד. */
+   בלי להמתין ל-JS, כדי לא לפגוע ב-LCP. הנוף שמאחור הוא רקע בלבד. */
 export default function Hero({ variant = "site" }: { variant?: HeroVariant }) {
   const c = HERO[variant];
 
   return (
     <section id="top" className="hero stage">
-      <div className="aurora" aria-hidden="true">
-        <span />
-        <span />
-        <span />
-      </div>
-      <div className="grid-floor" aria-hidden="true" />
+      <HeroLandscape />
       <div className="grain" aria-hidden="true" />
 
       <div className="container-x hero__inner">

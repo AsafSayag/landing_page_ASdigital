@@ -12,7 +12,8 @@
   min-height: min(92svh, 48rem);
   display: grid;
   align-items: center;
-  padding-block: clamp(6rem, 11vh, 8rem) clamp(2.5rem, 5vh, 3.5rem);
+  /* הריווח התחתון משאיר מקום לרכסים שמתחת לתוכן */
+  padding-block: clamp(6rem, 11vh, 8rem) clamp(7.5rem, 17vh, 10.5rem);
   background: var(--porcelain);
 }
 
@@ -286,9 +287,9 @@
 .svc-row {
   display: grid;
   grid-template-columns: auto 1fr;
-  gap: 0.5rem 1.25rem;
+  gap: 0.25rem 1.25rem;
   align-items: baseline;
-  padding-block: clamp(1.25rem, 2.2vw, 1.6rem);
+  padding-block: clamp(0.8rem, 1.3vw, 1rem);
   border-block-end: var(--hair-soft);
   position: relative;
   transition: padding-inline-start 0.5s var(--ease-brand);
@@ -302,12 +303,17 @@
   min-width: 1.2ch;
   padding-block-start: 0.1rem;
 }
-.svc-row__name { margin: 0; }
+.svc-row__name { margin: 0; font-size: clamp(1.1rem, 1.5vw, 1.3rem); }
 .svc-row__body {
   grid-column: 2;
-  margin: 0.5rem 0 0;
+  margin: 0;
   color: var(--ink-500);
   max-width: 52ch;
+}
+/* במסך רחב השם והתיאור יושבים באותה שורה, כדי שהמקטע יהיה נמוך */
+@media (min-width: 861px) {
+  .svc-row { grid-template-columns: auto minmax(0, 17rem) minmax(0, 1fr); }
+  .svc-row__body { grid-column: 3; max-width: none; }
 }
 /* קו יין שנפתח מתחת לשורה ב-hover */
 .svc-row::after {
