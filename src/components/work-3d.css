@@ -1,0 +1,101 @@
+/* ============================================================================
+   WORK 3D — מחשב נייד תלת-ממדי ב-CSS בלבד, שמסתובב בין הפרויקטים.
+   בלי ספריות ובלי וידאו. כל הסלקטורים תחת .w3d כדי לא לגעת בשאר האתר.
+   ============================================================================ */
+.w3d{margin-block-start:clamp(2rem,3.5vw,2.75rem)}
+.w3d .show{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.9fr);gap:clamp(16px,3vw,44px);align-items:center}
+@media(max-width:860px){.w3d .show{grid-template-columns:minmax(0,1fr)}}
+.w3d .work-copy{transition:opacity .35s ease,transform .45s ease}
+.w3d .work-copy.is-fading{opacity:0;transform:translateY(8px)}
+.w3d .work-copy .work-tags{margin:1.2rem 0 1.4rem}
+.w3d .soon{color:var(--ink-500);font-size:.95rem}
+@media (prefers-reduced-motion:reduce){.w3d *{transition:none!important}}
+/* בלי מסגרת ובלי רקע: המחשב מרחף ישר על הלבן של המקטע */
+.w3d .stage{position:relative;container-type:inline-size;aspect-ratio:5/4;overflow:visible;isolation:auto;cursor:grab;background:none}
+.w3d .view{position:absolute;inset:0;perspective:1500px;perspective-origin:50% 20%;direction:ltr}
+.w3d .rig{position:absolute;left:47%;top:67%;width:0;height:0;font-size:clamp(3.6px,1.11cqw,12.75px);transform-style:preserve-3d}
+.w3d .lap,.w3d .lid{transform-style:preserve-3d}
+.w3d .lap{position:absolute;left:0;top:0}
+.w3d .lap div{position:absolute}
+.w3d .top{left:-42em;top:0;width:84em;height:56em;transform-origin:50% 0;transform:rotateX(90deg);border-radius:.6em .6em 3em 3em;overflow:hidden;
+  background:linear-gradient(180deg,rgba(0,0,0,.42) 0%,rgba(0,0,0,.12) 4%,transparent 10%),
+    repeating-linear-gradient(90deg,rgba(255,255,255,.022) 0 1px,transparent 1px 3px),
+    radial-gradient(ellipse 90% 80% at 30% 20%,#646870 0%,#4f535a 45%,#3f4247 100%);
+  box-shadow:inset 0 0 0 .1em rgba(255,255,255,.55),inset 0 0 0 .32em rgba(255,255,255,.07),inset 0 -.5em .6em rgba(0,0,0,.18)}
+.w3d .sheen{inset:0;pointer-events:none;mix-blend-mode:screen;background:linear-gradient(100deg,transparent 38%,rgba(255,255,255,.12) 46%,rgba(255,255,255,.22) 49%,rgba(255,255,255,.12) 52%,transparent 60%) var(--sx,50%) 0/320% 100% no-repeat}
+.w3d .spill{inset:0;pointer-events:none;background:radial-gradient(ellipse 62% 42% at 50% 0%,rgba(205,225,255,calc(.3*var(--on,0))),transparent 72%)}
+.w3d .well{left:8.6em;top:4.6em;width:66.8em;height:24.3em;border-radius:1em;background:#08080a;box-shadow:inset 0 .22em .3em rgba(0,0,0,.9),0 .1em 0 rgba(255,255,255,.2),0 -.07em 0 rgba(0,0,0,.45)}
+.w3d .kb{left:-33em;top:0;width:66em;height:23.5em;transform-origin:50% 0;transform:translateY(-.4em) translateZ(5em) rotateX(90deg);padding:.65em;display:flex;flex-direction:column;gap:.5em}
+.w3d .kb div{position:relative}
+.w3d .kb .r{display:flex;gap:.5em;flex:1}
+.w3d .kb .r.fn{flex:.56}
+/* מקש: מילוי שטוח, קו אור דק למעלה וקצה כהה חד למטה. בלי צללים מטושטשים */
+.w3d .kb .k{flex:1;border-radius:.4em;background:linear-gradient(180deg,#2a2b30 0%,#1d1e22 100%);
+  box-shadow:inset 0 .09em 0 rgba(255,255,255,.2),inset 0 0 0 .05em rgba(255,255,255,.05),0 .16em 0 #000;
+  display:flex;align-items:center;justify-content:center;
+  font:600 1.12em/1 "Open Sans",system-ui,sans-serif;color:rgba(232,236,244,calc(.42 + .4*var(--on,0)));letter-spacing:0}
+.w3d .kb .r.fn .k{font-size:.72em}
+.w3d .kb .k.id{background:radial-gradient(circle at 50% 50%,#17181b 0 38%,#2a2b30 40%)}
+.w3d .grill{top:4.6em;width:6.2em;height:24.3em;background:radial-gradient(circle,#232428 34%,transparent 40%) 0 0/.6em .6em;opacity:.95}
+.w3d .pad{left:24.5em;top:31em;width:35em;height:21em;border-radius:1.2em;
+  background:linear-gradient(158deg,rgba(255,255,255,.1) 0%,transparent 34%),linear-gradient(180deg,#666a72,#575b62);
+  box-shadow:inset 0 0 0 .07em rgba(0,0,0,.55),inset 0 0 0 .17em rgba(255,255,255,.2),inset 0 .25em .3em rgba(0,0,0,.12)}
+.w3d .front{left:-39em;top:0;width:78em;height:2.4em;transform:translateZ(56em);border-radius:0 0 2em 2em;
+  background:linear-gradient(180deg,#d5d9df 0%,#7f848c 9%,#43464c 34%,#2a2c30 70%,#1b1c1f 100%)}
+.w3d .front::after{content:"";position:absolute;left:50%;top:0;width:12em;height:.7em;margin-left:-6em;border-radius:0 0 1em 1em;background:linear-gradient(180deg,#0f1012,#2a2c30)}
+.w3d .bk{left:-41em;top:0;width:82em;height:2.4em;transform:rotateY(180deg);background:linear-gradient(180deg,#b9bec5 0%,#5b5f66 12%,#2a2c30 100%)}
+.w3d .side{left:-26em;top:0;width:52em;height:2.4em;border-radius:0 0 .8em .8em;background:linear-gradient(180deg,#c9cdd3 0%,#6d7179 10%,#373a3f 40%,#1c1d20 100%)}
+.w3d .side.r{transform:translateX(42em) translateZ(27em) rotateY(90deg)}
+.w3d .side.l{transform:translateX(-42em) translateZ(27em) rotateY(-90deg)}
+.w3d .front::before,.w3d .side::before,.w3d .bk::before,.w3d .back .shade{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none}
+.w3d .front::before{background:rgba(0,0,0,var(--sf,0))}
+.w3d .side.r::before{background:rgba(0,0,0,var(--sr,0))}
+.w3d .side.l::before{background:rgba(0,0,0,var(--sl,0))}
+.w3d .bk::before{background:rgba(0,0,0,var(--sb,0))}
+.w3d .back .shade{background:rgba(0,0,0,calc(var(--sb,0)*.6))}
+.w3d .slab{left:-42em;top:0;width:84em;height:56em;transform-origin:50% 0;border-radius:.6em .6em 3em 3em}
+.w3d .lslab{inset:0;border-radius:2.2em 2.2em .8em .8em}
+.w3d .hinge{left:-31em;top:-1.35em;width:62em;height:1.5em;border-radius:.75em;background:linear-gradient(180deg,#6a6e76 0%,#2b2d31 30%,#0d0e10 70%,#26282c 100%)}
+.w3d .hinge.b{transform:rotateY(180deg)}
+/* צל רך שנשאר על ה"רצפה" הרחק מתחת למחשב. ‎--bob מבטל את התנודה כדי שהצל לא יעלה וירד איתו */
+.w3d .floorshade{left:-60em;top:0;width:120em;height:90em;transform-origin:50% 0;transform:translateY(calc(12em - var(--bob,0em))) rotateX(90deg) translateY(-17em);
+  background:radial-gradient(ellipse 44% 40% at 50% 50%,rgba(45,28,20,.42),rgba(45,28,20,.2) 40%,rgba(45,28,20,.06) 66%,transparent 82%)}
+.w3d .lid{left:-42em;top:-55.05em;width:84em;height:54em;transform-origin:50% 100%}
+.w3d .face{inset:0;border-radius:2.2em 2.2em .8em .8em;backface-visibility:hidden}
+.w3d .screen{transform:translateZ(.55em);background:#050506;box-shadow:inset 0 0 0 .1em #8d929a,inset 0 0 0 .22em #1a1b1e,inset 0 0 0 .5em #070708}
+.w3d .cam{left:50%;top:.42em;width:.5em;height:.5em;margin-left:-.25em;border-radius:50%;background:radial-gradient(circle at 35% 35%,#4d6f96,#101823 60%);box-shadow:0 0 0 .12em #15161a}
+.w3d .disp{left:1.15em;top:1.15em;width:81.7em;height:51.06em;overflow:hidden;border-radius:.35em;background:#000}
+.w3d .disp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s ease;filter:contrast(1.04) saturate(1.06)}
+.w3d .disp img.on{opacity:1}
+.w3d .disp .off{inset:0;background:#000;opacity:calc(1 - var(--on,0))}
+.w3d .gloss{inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(115deg,rgba(255,255,255,.2) 0%,rgba(255,255,255,.08) 22%,transparent 36%,transparent 64%,rgba(255,255,255,.05) 82%,rgba(255,255,255,.1) 100%) var(--gx,50%) 0/240% 100% no-repeat,
+    linear-gradient(180deg,rgba(255,255,255,.12),transparent 1.2%)}
+.w3d .chin{left:0;bottom:0;width:100%;height:1.8em;display:flex;align-items:center;justify-content:center;font:600 .78em "Open Sans",sans-serif;letter-spacing:.18em;color:#5a5e65}
+.w3d .back{transform:rotateY(180deg) translateZ(.55em);overflow:hidden;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.02) 0 1px,transparent 1px 3px),radial-gradient(ellipse 85% 75% at 28% 18%,#757a82,#4b4e55 48%,#33353a);
+  box-shadow:inset 0 0 0 .1em rgba(255,255,255,.5),inset 0 0 0 .3em rgba(255,255,255,.06)}
+.w3d .mark{left:50%;top:50%;width:7.5em;height:7.5em;margin:-3.75em;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#9aa0a8,#5d6168 60%,#45484e);box-shadow:inset 0 .12em .1em rgba(255,255,255,.35),inset 0 -.1em .15em rgba(0,0,0,.35),0 .05em .1em rgba(0,0,0,.25)}
+.w3d .mark::after{content:"";position:absolute;left:50%;top:50%;width:3.6em;height:3.6em;margin:-1.8em;border-radius:50%;background:#4b4e55;box-shadow:inset 0 .1em .2em rgba(0,0,0,.45)}
+.w3d .hint{position:absolute;inset:auto 0 -12px;text-align:center;font-size:13px;color:var(--ink-500);pointer-events:none}
+.w3d .nav{display:flex;align-items:stretch;gap:12px;margin-top:clamp(18px,2.5vw,28px)}
+.w3d .tabs{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.w3d .tab{position:relative;text-align:right;font:inherit;color:var(--ink-900);background:#faf8f6;border:1px solid rgba(22,16,15,.12);border-radius:16px;padding:12px 14px 16px;cursor:pointer;min-height:44px;overflow:hidden}
+.w3d .tab b{display:block;font-size:15px}
+.w3d .tab span{display:block;font-size:13px;color:var(--ink-500);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.w3d .tab[aria-pressed=true]{background:#fff;border-color:rgba(165,29,70,.35);box-shadow:0 10px 30px -18px rgba(22,16,15,.5)}
+.w3d .tab i{position:absolute;inset:auto 0 0 auto;height:3px;width:0;background:var(--wine-500)}
+.w3d .tab[aria-pressed=true] i{width:var(--p,0%)}
+.w3d .tab:focus-visible,.w3d .arrow:focus-visible{outline:2px solid var(--wine-500);outline-offset:2px}
+.w3d .arrows{display:flex;gap:8px}
+.w3d .arrow{width:52px;border-radius:16px;border:1px solid rgba(22,16,15,.12);background:#fff;font-size:20px;cursor:pointer;color:var(--ink-900)}
+.w3d .arrow:hover,.w3d .tab:hover{border-color:rgba(165,29,70,.45)}
+@media(max-width:860px){
+.w3d .tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:520px){
+.w3d .nav{flex-direction:column}
+.w3d .arrows{justify-content:center}
+.w3d .arrow{height:48px}
+}
