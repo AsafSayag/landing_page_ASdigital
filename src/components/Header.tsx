@@ -63,6 +63,11 @@ export default function Header() {
             target="_blank"
             rel="noopener noreferrer"
             className="btn header-wa"
+            /* במובייל הטקסט מוסתר ונשאר רק האייקון — בלי aria-label לקישור
+               אין שם לקוראי מסך. data-lead-label שומר את התווית שנכתבת
+               לעמודת המקור בגיליון כמו שהייתה ("וואטסאפ"). */
+            aria-label="שליחת הודעה בוואטסאפ"
+            data-lead-label="וואטסאפ"
           >
             <WhatsAppIcon className="btn__icon" />
             <span>וואטסאפ</span>

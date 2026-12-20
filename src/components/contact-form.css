@@ -48,3 +48,19 @@
 .cf .field { padding: 0.7rem 0.95rem; }
 
 .cf__note { color: rgba(255, 255, 255, 0.45); }
+
+/* honeypot — מוסתר לגמרי (אותה טכניקה של טקסט לקוראי מסך, בתוספת
+   aria-hidden ו-tabIndex=-1 ב-JSX), בלי להשפיע על הפריסה */
+.cf__hp {
+  position: absolute;
+  top: 0;
+  inset-inline-start: 0;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}

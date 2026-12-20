@@ -1,7 +1,9 @@
 import { trackLeadConversion } from "./ads-conversion";
 
 export type Lead = { name: string; phone: string; message: string };
-type LeadRow = Lead & { source: string };
+/* website = שדה ה-honeypot של הטופס. אדם משאיר אותו ריק; השרת מתעלם
+   בשקט משורה שבה הוא מולא. */
+type LeadRow = Lead & { source: string; website?: string };
 
 /* מה שהמשתמש הקליד עד עכשיו — באיזה טופס שלא יהיה. נשמר ברמת המודול
    כדי שגם לחיצה על כפתור וואטסאפ "יבש" (FAB, הדר, CTA) תוכל לשלוח
@@ -54,7 +56,8 @@ function post(row: LeadRow) {
     "שליחה" מייצרת אמנם שתי בקשות — אבל המרה אחת בלבד. כשל מהשרת לא
     מסמן כלום, כך שניסיון חוזר מוצלח עדיין ייספר. */
 function postAndTrack(row: LeadRow) {
-  const key = phoneKey(row.phone);
+  /* honeypot מלא = בוט: השרת לא כותב, וגם המרה לא נספרת */
+  const key = row.website ? "" : phoneKey(row.phone);
   post(row).then((ok) => {
     if (!ok || !key || converted.has(key)) return;
     converted.add(key);
@@ -62,11 +65,11 @@ function postAndTrack(row: LeadRow) {
   });
 }
 
-/** שליחה מפורשת מטופס — תמיד נכתבת. */
-export function saveLead(lead: Lead, source: string) {
+/** שליחה מפורשת מטופס — תמיד נכתבת (אלא אם ה-honeypot מולא). */
+export function saveLead(lead: Lead, source: string, website = "") {
   updateLeadDraft(lead);
   sent.add(contactKey(lead));
-  postAndTrack({ ...lead, source });
+  postAndTrack({ ...lead, source, website });
 }
 
 /** לחיצה על כפתור וואטסאפ שאין לו טופס. שולחים רק אם יש בכלל פרטים
