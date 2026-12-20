@@ -12,6 +12,8 @@ export default function ContactForm() {
   const [phone, setPhone] = useState("");
   const [message, setMessage] = useState("");
   const [sentOpen, setSentOpen] = useState(false);
+  /* honeypot — שדה שאדם לא רואה. בוט שממלא כל שדה בטופס ימלא גם אותו. */
+  const [website, setWebsite] = useState("");
 
   /* מזינים את הטיוטה תוך כדי הקלדה — כדי שגם מי שימלא כאן ואז ילחץ על
      כפתור וואטסאפ אחר בעמוד, במקום על "שליחה", עדיין ייכנס לגיליון. */
@@ -38,7 +40,7 @@ export default function ContactForm() {
     const key = `${name.trim()}|${phone.trim()}`;
     if (submittedKey.current !== key) {
       submittedKey.current = key;
-      saveLead({ name, phone, message }, "טופס יצירת קשר");
+      saveLead({ name, phone, message }, "טופס יצירת קשר", website);
     }
     setSentOpen(true);
   }
@@ -64,6 +66,7 @@ export default function ContactForm() {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="איך קוראים לכם?"
+              maxLength={100}
             />
           </div>
 
@@ -84,6 +87,11 @@ export default function ContactForm() {
               onChange={(e) => setPhone(e.target.value)}
               placeholder="050-0000000"
               required
+              maxLength={30}
+              /* אותה בדיקה כמו בשרת (ספרות ו-+ - ( ) . ורווח). בלעדיה טלפון
+                 שהשרת דוחה היה מציג "נחזור אלייך" בלי שהשורה נכתבה. */
+              pattern="[0-9+\-\s\(\)\.]{7,30}"
+              title="מספר טלפון: ספרות בלבד, אפשר עם + או מקפים"
             />
           </div>
         </div>
@@ -99,6 +107,21 @@ export default function ContactForm() {
             value={message}
             onChange={(e) => setMessage(e.target.value)}
             placeholder={CONTACT.formMsgPlaceholder}
+            maxLength={2000}
+          />
+        </div>
+
+        {/* honeypot: מוסתר מהעין, מחוץ לסדר הטאב ומוסתר מקוראי מסך */}
+        <div className="cf__hp" aria-hidden="true">
+          <label htmlFor="cf-website">לא למילוי</label>
+          <input
+            id="cf-website"
+            name="website"
+            type="text"
+            tabIndex={-1}
+            autoComplete="off"
+            value={website}
+            onChange={(e) => setWebsite(e.target.value)}
           />
         </div>
 

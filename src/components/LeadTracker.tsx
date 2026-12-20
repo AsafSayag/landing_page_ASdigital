@@ -12,7 +12,12 @@ export default function LeadTracker() {
       const target = e.target as Element | null;
       const link = target?.closest?.<HTMLAnchorElement>('a[href*="wa.me"]');
       if (!link) return;
-      const label = (link.getAttribute("aria-label") || link.textContent || "")
+      const label = (
+        link.getAttribute("data-lead-label") ||
+        link.getAttribute("aria-label") ||
+        link.textContent ||
+        ""
+      )
         .replace(/\s+/g, " ")
         .trim();
       flushLeadDraft(label ? `כפתור וואטסאפ — ${label}` : "כפתור וואטסאפ");
