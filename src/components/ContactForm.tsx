@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { BUSINESS, CONTACT } from "@/lib/content";
+import { BUSINESS, CONTACT, whatsappHref } from "@/lib/content";
 import { saveLead, updateLeadDraft } from "@/lib/save-lead";
-import { PhoneIcon } from "./icons";
+import { PhoneIcon, WhatsAppIcon } from "./icons";
 import SentModal from "./SentModal";
 import "./contact-form.css";
 
@@ -12,6 +12,8 @@ export default function ContactForm() {
   const [phone, setPhone] = useState("");
   const [message, setMessage] = useState("");
   const [sentOpen, setSentOpen] = useState(false);
+  const [status, setStatus] = useState<"idle" | "sending" | "failed">("idle");
+  const failedRef = useRef<HTMLDivElement>(null);
   /* honeypot — שדה שאדם לא רואה. בוט שממלא כל שדה בטופס ימלא גם אותו. */
   const [website, setWebsite] = useState("");
 
@@ -31,17 +33,32 @@ export default function ContactForm() {
     return lines.join("\n");
   }
 
-  /* הפנייה נכתבת לגיליון בלבד — בלי מעבר לוואטסאפ. וכיוון שהמשתמש נשאר
-     מול טופס מלא, לחיצה נוספת הייתה מוסיפה שורה זהה; שולחים רק כששם או
-     טלפון באמת השתנו. */
+  /* הודעת הכישלון מגיעה כמה שניות אחרי הלחיצה — מביאים אותה למרכז המסך */
+  useEffect(() => {
+    if (status !== "failed") return;
+    failedRef.current?.focus({ preventScroll: true });
+    failedRef.current?.scrollIntoView({ block: "center" });
+  }, [status]);
+
+  /* הפנייה נכתבת לגיליון בלבד — בלי מעבר לוואטסאפ. האישור מוצג רק אחרי
+     שהשרת אישר שהשורה נכתבה. וכיוון שהמשתמש נשאר מול טופס מלא, לחיצה
+     נוספת הייתה מוסיפה שורה זהה; שולחים שוב רק כששם או טלפון באמת השתנו,
+     או כשהשליחה הקודמת נכשלה. */
   const submittedKey = useRef<string | null>(null);
-  function onSubmit(e: React.FormEvent) {
+  async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
+    if (status === "sending") return;
     const key = `${name.trim()}|${phone.trim()}`;
     if (submittedKey.current !== key) {
+      setStatus("sending");
+      const ok = await saveLead({ name, phone, message }, "טופס יצירת קשר", website);
+      if (!ok) {
+        setStatus("failed");
+        return;
+      }
       submittedKey.current = key;
-      saveLead({ name, phone, message }, "טופס יצירת קשר", website);
     }
+    setStatus("idle");
     setSentOpen(true);
   }
 
@@ -51,7 +68,7 @@ export default function ContactForm() {
 
   return (
     <>
-      <form id="contact-form" onSubmit={onSubmit} className="cf">
+      <form id="contact-form" onSubmit={onSubmit} className="cf" aria-busy={status === "sending"}>
         {/* שם וטלפון זה לצד זה — חוסך שורה שלמה מגובה הטופס */}
         <div className="cf__row">
           <div>
@@ -125,9 +142,26 @@ export default function ContactForm() {
           />
         </div>
 
-        <button type="submit" className="btn btn--primary cf__submit">
-          {CONTACT.submit}
+        <button type="submit" className="btn btn--primary cf__submit" disabled={status === "sending"}>
+          {status === "sending" ? CONTACT.sending : CONTACT.submit}
         </button>
+
+        {status === "failed" && (
+          <div className="cf__failed" role="alert" ref={failedRef} tabIndex={-1}>
+            <p className="cf__failed-title">{CONTACT.failedTitle}</p>
+            <p>{CONTACT.failedText}</p>
+            <a
+              href={whatsappHref(buildMessage())}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn--primary"
+              data-lead-label="אחרי שליחה שנכשלה"
+            >
+              <WhatsAppIcon width={18} height={18} />
+              {CONTACT.failedWhatsapp}
+            </a>
+          </div>
+        )}
 
         <div className="cf__alt">
           <a href={`tel:${BUSINESS.phoneDial}`} className="btn">

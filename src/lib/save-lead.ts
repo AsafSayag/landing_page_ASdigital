@@ -46,6 +46,8 @@ function post(row: LeadRow) {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(row),
     keepalive: true,
+    /* בלי מגבלה, שרת תקוע היה משאיר את הפונה מול "שולחים" בלי סוף */
+    signal: AbortSignal.timeout(25_000),
   })
     .then((res) => res.ok)
     .catch(() => false);
@@ -58,18 +60,25 @@ function post(row: LeadRow) {
 function postAndTrack(row: LeadRow) {
   /* honeypot מלא = בוט: השרת לא כותב, וגם המרה לא נספרת */
   const key = row.website ? "" : phoneKey(row.phone);
-  post(row).then((ok) => {
-    if (!ok || !key || converted.has(key)) return;
-    converted.add(key);
-    trackLeadConversion();
+  return post(row).then((ok) => {
+    if (ok && key && !converted.has(key)) {
+      converted.add(key);
+      trackLeadConversion();
+    }
+    return ok;
   });
 }
 
-/** שליחה מפורשת מטופס — תמיד נכתבת (אלא אם ה-honeypot מולא). */
-export function saveLead(lead: Lead, source: string, website = "") {
+/** שליחה מפורשת מטופס — תמיד נכתבת (אלא אם ה-honeypot מולא).
+    מחזירה true רק אחרי שהשרת אישר שהשורה נכתבה. בכישלון איש הקשר יוצא
+    מרשימת הנשלחים, כדי שלחיצה על וואטסאפ תנסה לכתוב אותו שוב. */
+export async function saveLead(lead: Lead, source: string, website = "") {
   updateLeadDraft(lead);
-  sent.add(contactKey(lead));
-  postAndTrack({ ...lead, source, website });
+  const key = contactKey(lead);
+  sent.add(key);
+  const ok = await postAndTrack({ ...lead, source, website });
+  if (!ok) sent.delete(key);
+  return ok;
 }
 
 /** לחיצה על כפתור וואטסאפ שאין לו טופס. שולחים רק אם יש בכלל פרטים
@@ -78,5 +87,5 @@ export function flushLeadDraft(source: string) {
   const key = contactKey(draft);
   if (key === "|" || sent.has(key)) return;
   sent.add(key);
-  postAndTrack({ ...draft, source });
+  void postAndTrack({ ...draft, source });
 }

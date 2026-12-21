@@ -127,5 +127,11 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "sheet append failed" }, { status: 502 });
   }
 
+  /* Apps Script מחזיר 200 גם כשהכתיבה נכשלה, והשגיאה נמצאת רק בגוף התשובה */
+  const outcome = (await sheetResponse.json().catch(() => null)) as { result?: string } | null;
+  if (outcome?.result === "error") {
+    return NextResponse.json({ error: "sheet append failed" }, { status: 502 });
+  }
+
   return NextResponse.json({ result: "success" });
 }
