@@ -64,9 +64,10 @@ export default function Header() {
             rel="noopener noreferrer"
             className="btn header-wa"
             /* במובייל הטקסט מוסתר ונשאר רק האייקון — בלי aria-label לקישור
-               אין שם לקוראי מסך. data-lead-label שומר את התווית שנכתבת
+               אין שם לקוראי מסך. השם מתחיל בטקסט הגלוי ("וואטסאפ"), כדי
+               שגם פקודה קולית תמצא אותו (WCAG 2.5.3). data-lead-label שומר את התווית שנכתבת
                לעמודת המקור בגיליון כמו שהייתה ("וואטסאפ"). */
-            aria-label="שליחת הודעה בוואטסאפ"
+            aria-label="וואטסאפ, שליחת הודעה"
             data-lead-label="וואטסאפ"
           >
             <WhatsAppIcon className="btn__icon" />
